@@ -33,3 +33,27 @@ tailwind.config = { theme: { extend: {
     </div>
     <div class="flex w-full h-3" aria-hidden="true"><span class="flex-1 bg-vert"></span><span class="flex-1 bg-jaune"></span><span class="flex-1 bg-rouge"></span><span class="flex-1 bg-bleu"></span></div>
   </header>
+
+  <!-- Étape 3 : Section héro (<section> d'ouverture dans <main>) -->
+    <main class="flex-1">
+      <section class="relative overflow-hidden bg-jaune">
+        <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+          <div>
+            <h1 class="font-display text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">Dakar, ça se vit !</h1>
+            <p class="mt-5 max-w-md text-lg font-semibold">Plages, musées, lac rose et bonnes tables : choisissez votre prochaine sortie, gardez vos coups de cœur et ajoutez les adresses qui manquent.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="lieux.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge">Voir la liste des lieux</a>
+              <a href="proposer.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white hover:bg-vert hover:text-white">Proposer un lieu</a>
+            </div>
+          </div>
+          <div class="mx-auto w-full max-w-md" role="img" aria-label="Drapeau du Sénégal">
+            <div class="flex aspect-[3/2] -rotate-3 overflow-hidden rounded-2xl border-2 border-encre shadow-[10px_10px_0_0_#161616]">
+              <div class="flex-1 bg-vert"></div>
+              <div class="grid flex-1 place-items-center bg-jaune text-vert"><svg viewBox="0 0 100 100" class="h-20 w-20 sm:h-28 sm:w-28" aria-hidden="true"><polygon fill="currentColor" points="50,4 61,38 96,38 67,59 78,94 50,72 22,94 33,59 4,38 39,38"/></svg></div>
+              <div class="flex-1 bg-rouge"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
