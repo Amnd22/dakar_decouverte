@@ -30,3 +30,19 @@
     <div class="flex w-full h-3" aria-hidden="true"><span class="flex-1 bg-vert"></span><span class="flex-1 bg-jaune"></span><span class="flex-1 bg-rouge"></span><span class="flex-1 bg-bleu"></span></div>
   </header>
 
+<!-- Étape 2 : Titre de la page, barre de recherche et filtres de catégorie -->
+
+<main class="flex-1">
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h1 class="font-display text-3xl font-extrabold">Les lieux à découvrir</h1>
+    <p class="mt-2 font-semibold text-encre/80">6 lieux dans la région de Dakar.</p>
+    <div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="w-full lg:max-w-sm">
+        <label for="recherche" class="sr-only">Rechercher un lieu par son nom</label>
+        <input id="recherche" type="search" placeholder="Rechercher un lieu par son nom" class="w-full rounded-full border-2 border-encre px-5 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+        <button type="button" class="rounded-full border-2 border-encre bg-encre px-4 py-2 text-sm font-bold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Tous</button>
+        <button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Culture</button><button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Nature</button><button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Loisirs</button><button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Restauration</button>
+      </div>
+    </div>
