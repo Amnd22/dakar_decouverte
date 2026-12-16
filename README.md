@@ -41,3 +41,27 @@ La page de liste présente les **6 lieux d'exemple** de la région de Dakar sous
 
 ### Suite des cartes de lieux et pied de page
 ![Capture d'écran - Liste des lieux bas de page](screenshots/lieux-2.jpg)
+
+---
+
+## Fiches détaillées des lieux (`lieu-*.html`)
+
+Chaque lieu dispose de sa propre fiche détaillée accessible depuis la liste des lieux, présentant son image, sa catégorie, son adresse ou sa zone, ses horaires indicatifs, une description complète et un bouton de retour à la liste.
+
+### Île de Gorée (`lieu-goree.html`)
+![Capture d'écran - Fiche Île de Gorée](screenshots/lieu-goree.jpg)
+
+### Monument de la Renaissance africaine (`lieu-renaissance.html`)
+![Capture d'écran - Fiche Monument de la Renaissance africaine](screenshots/lieu-renaissance.jpg)
+
+### Lac Rose (Lac Retba) (`lieu-lac-rose.html`)
+![Capture d'écran - Fiche Lac Rose](screenshots/lieu-lac-rose.jpg)
+
+### Plage de Ngor (`lieu-ngor.html`)
+![Capture d'écran - Fiche Plage de Ngor](screenshots/lieu-ngor.jpg)
+
+### Chez Loutcha (`lieu-loutcha.html`)
+![Capture d'écran - Fiche Chez Loutcha](screenshots/lieu-loutcha.jpg)
+
+### Musée des Civilisations noires (`lieu-mcn.html`)
+![Capture d'écran - Fiche Musée des Civilisations noires](screenshots/lieu-mcn.jpg)
