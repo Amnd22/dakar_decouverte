@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- =========================================================
+     BLOC 1 : EN-TÊTE TECHNIQUE, POLICES ET CONFIGURATION TAILWIND
+     ========================================================= -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titre spécifique à la fiche de Chez Loutcha -->
+  <title>Chez Loutcha · Dakar Découverte</title>
+
+  <!-- Chargement des polices Unbounded (titres) et Figtree (texte courant) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chargement de Tailwind CSS via CDN et configuration de la palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Unbounded', 'sans-serif'], sans: ['Figtree', 'sans-serif'] },
+          colors: { vert: '#0A8F3C', jaune: '#FFD21F', rouge: '#E5262B', bleu: '#1F4FD8', encre: '#161616' }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="flex min-h-screen flex-col bg-white font-sans text-encre antialiased">
+
+  <!-- =========================================================
+       BLOC 2 : EN-TÊTE (LOGO, NAVIGATION ET BANDE COLORÉE)
+       ========================================================= -->
+  <header class="bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Lien logo vers index.html avec anneau visible au focus clavier -->
+      <a href="index.html" class="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-jaune text-vert border-2 border-encre">
+          <svg viewBox="0 0 100 100" class="h-6 w-6" aria-hidden="true">
+            <polygon fill="currentColor" points="50,4 61,38 96,38 67,59 78,94 50,72 22,94 33,59 4,38 39,38" />
+          </svg>
+        </span>
+        <span class="font-display text-lg font-extrabold">Dakar Découverte</span>
+      </a>
+
+      <!-- Navigation vers Accueil, Les lieux (actif) et Proposer un lieu -->
+      <nav class="flex flex-wrap gap-2" aria-label="Navigation principale">
+        <a href="index.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Accueil</a>
+        <a href="lieux.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white">Les lieux</a>
+        <a href="proposer.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Proposer un lieu</a>
+      </nav>
+    </div>
+
+    <!-- Bande décorative horizontale en Flexbox -->
+    <div class="flex w-full h-3" aria-hidden="true">
+      <span class="flex-1 bg-vert"></span>
+      <span class="flex-1 bg-jaune"></span>
+      <span class="flex-1 bg-rouge"></span>
+      <span class="flex-1 bg-bleu"></span>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-5xl px-4 py-10">
+
+      <!-- =========================================================
+           BLOC 3 : BOUTON DE RETOUR À LA LISTE DES LIEUX
+           ========================================================= -->
+      <!-- Bouton de retour vers lieux.html avec transition au survol (vert) et au focus -->
+      <a href="lieux.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white hover:bg-vert hover:text-white">Retour à la liste</a>
+
+      <!-- =========================================================
+           BLOC 4 : BLOC PRINCIPAL (PHOTO ET INFOS PRATIQUES)
+           ========================================================= -->
+      <div class="mt-8 grid gap-8 lg:grid-cols-5">
+        <!-- Photo de Chez Loutcha sur 3 colonnes en desktop, ratio 16:10, cadrage vertical ajusté (object-[50%_72%]) et ombre jaune -->
+        <img src="images/loutcha.jpg" alt="Photo : Chez Loutcha" class="aspect-[16/10] w-full rounded-2xl border-2 border-encre object-cover object-[50%_72%] lg:col-span-3 shadow-[7px_7px_0_0_#FFD21F]">
+
+        <!-- Informations clés sur 2 colonnes en desktop : badge Restauration, titre, zone et horaires -->
+        <div class="lg:col-span-2">
+          <span class="rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-jaune text-encre">Restauration</span>
+          <h1 class="mt-3 font-display text-2xl font-extrabold leading-tight sm:text-3xl">Chez Loutcha</h1>
+          <dl class="mt-5 space-y-4 rounded-2xl border-2 border-encre bg-jaune p-5">
+            <div>
+              <dt class="text-sm font-bold">Adresse / zone</dt>
+              <dd class="text-lg font-bold">Plateau, Dakar</dd>
+            </div>
+            <div>
+              <dt class="text-sm font-bold">Horaires</dt>
+              <dd class="font-semibold">Déjeuner et dîner du lundi au samedi (horaires à confirmer sur place).</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           BLOC 5 : DESCRIPTION COMPLÈTE DU LIEU (À PROPOS)
+           ========================================================= -->
+      <div class="mt-10 max-w-2xl">
+        <h2 class="font-display text-xl font-extrabold">À propos</h2>
+        <p class="mt-3 text-lg leading-relaxed">Une adresse conviviale pour goûter au thiéboudienne, au yassa ou à la cachupa. Les portions sont copieuses et l’ambiance familiale. Pensez à réserver pour le déjeuner, très fréquenté.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BLOC 6 : PIED DE PAGE (FOOTER)
+       ========================================================= -->
+  <footer class="bg-encre text-white">
+    <div class="flex w-full h-3" aria-hidden="true">
+      <span class="flex-1 bg-vert"></span>
+      <span class="flex-1 bg-jaune"></span>
+      <span class="flex-1 bg-rouge"></span>
+      <span class="flex-1 bg-bleu"></span>
+    </div>
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm sm:flex-row">
+      <p class="font-display font-extrabold">Dakar Découverte</p>
+      <p class="text-white/70">TP Tailwind CSS · Interface statique</p>
+    </div>
+  </footer>
+
+</body>
+</html>
