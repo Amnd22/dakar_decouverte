@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <!-- =========================================================
-     PARTIE 1 : EN-TÊTE TECHNIQUE, POLICES ET CONFIGURATION TAILWIND
+     BLOC 1 : EN-TÊTE TECHNIQUE, POLICES ET CONFIGURATION TAILWIND
      ========================================================= -->
 <head>
 <meta charset="UTF-8">
@@ -21,7 +21,7 @@ tailwind.config = { theme: { extend: {
 <body class="flex min-h-screen flex-col bg-white font-sans text-encre antialiased">
 
 <!-- =========================================================
-     PARTIE 2 : EN-TÊTE (LOGO, NAVIGATION ET BANDE COLORÉE)
+     BLOC 2 : EN-TÊTE (LOGO, NAVIGATION ET BANDE COLORÉE)
      ========================================================= -->
 <header class="bg-white">
   <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -43,12 +43,12 @@ tailwind.config = { theme: { extend: {
 <section class="mx-auto max-w-5xl px-4 py-10">
 
   <!-- =========================================================
-       PARTIE 3 : BOUTON DE RETOUR À LA LISTE DES LIEUX
+       BLOC 3 : BOUTON DE RETOUR À LA LISTE DES LIEUX
        ========================================================= -->
   <a href="lieux.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white hover:bg-vert hover:text-white">Retour à la liste</a>
 
   <!-- =========================================================
-       PARTIE 4 : BLOC PRINCIPAL (PHOTO ET INFORMATIONS CLÉS)
+       BLOC 4 : BLOC PRINCIPAL (PHOTO ET INFORMATIONS CLÉS)
        ========================================================= -->
   <div class="mt-8 grid gap-8 lg:grid-cols-5">
     <!-- Photo principale du lieu -->
@@ -65,7 +65,7 @@ tailwind.config = { theme: { extend: {
   </div>
 
   <!-- =========================================================
-       PARTIE 5 : DESCRIPTION COMPLÈTE DU LIEU (À PROPOS)
+       BLOC 5 : DESCRIPTION COMPLÈTE DU LIEU (À PROPOS)
        ========================================================= -->
   <div class="mt-10 max-w-2xl">
     <h2 class="font-display text-xl font-extrabold">À propos</h2>
@@ -76,7 +76,7 @@ tailwind.config = { theme: { extend: {
 </main>
 
 <!-- =========================================================
-     PARTIE 6 : PIED DE PAGE (FOOTER)
+     BLOC 6 : PIED DE PAGE (FOOTER)
      ========================================================= -->
 <footer class="bg-encre text-white">
   <div class="flex w-full h-3" aria-hidden="true"><span class="flex-1 bg-vert"></span><span class="flex-1 bg-jaune"></span><span class="flex-1 bg-rouge"></span><span class="flex-1 bg-bleu"></span></div>
