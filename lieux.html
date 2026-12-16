@@ -1,122 +1,199 @@
-<!-- Étape 1 : En-tête (<head>) et <header> (navigation active sur « Les lieux ») -->
+<!DOCTYPE html>
+<html lang="fr">
 
-  <!DOCTYPE html>
-  <html lang="fr">
-  <head>
+<!-- =========================================================
+     ÉTAPE 1 : EN-TÊTE (<head>) ET <header>
+     Navigation active sur « Les lieux »
+     ========================================================= -->
+<head>
+  <!-- Encodage UTF-8 et adaptation responsive aux écrans (mobile, tablette, desktop) -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Les lieux · Dakar Découverte</title>
+
+  <!-- Polices Google Fonts : Unbounded pour les titres, Figtree pour le texte courant -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chargement de Tailwind CSS via CDN et configuration du thème personnalisé -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-  tailwind.config = { theme: { extend: {
-    fontFamily: { display: ['Unbounded','sans-serif'], sans: ['Figtree','sans-serif'] },
-    colors: { vert:'#0A8F3C', jaune:'#FFD21F', rouge:'#E5262B', bleu:'#1F4FD8', encre:'#161616' }
-  } } }
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Unbounded', 'sans-serif'], sans: ['Figtree', 'sans-serif'] },
+          colors: { vert: '#0A8F3C', jaune: '#FFD21F', rouge: '#E5262B', bleu: '#1F4FD8', encre: '#161616' }
+        }
+      }
+    }
   </script>
-  </head>
-  <body class="flex min-h-screen flex-col bg-white font-sans text-encre antialiased">
+</head>
+
+<!-- Mise en page pleine hauteur en colonne (flex min-h-screen flex-col) pour garder le footer en bas -->
+<body class="flex min-h-screen flex-col bg-white font-sans text-encre antialiased">
   <header class="bg-white">
+    <!-- Conteneur centré en Flexbox : vertical sur mobile, horizontal à partir de sm -->
     <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Lien logo vers l'accueil avec anneau visible au focus clavier (focus-visible:ring-4) -->
       <a href="index.html" class="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">
-        <span class="grid h-10 w-10 place-items-center rounded-full bg-jaune text-vert border-2 border-encre"><svg viewBox="0 0 100 100" class="h-6 w-6" aria-hidden="true"><polygon fill="currentColor" points="50,4 61,38 96,38 67,59 78,94 50,72 22,94 33,59 4,38 39,38"/></svg></span>
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-jaune text-vert border-2 border-encre">
+          <svg viewBox="0 0 100 100" class="h-6 w-6" aria-hidden="true">
+            <polygon fill="currentColor" points="50,4 61,38 96,38 67,59 78,94 50,72 22,94 33,59 4,38 39,38" />
+          </svg>
+        </span>
         <span class="font-display text-lg font-extrabold">Dakar Découverte</span>
       </a>
+
+      <!-- Barre de navigation principale : lien actif « Les lieux » en fond sombre (bg-encre text-white) -->
       <nav class="flex flex-wrap gap-2" aria-label="Navigation principale">
-        <a href="index.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Accueil</a><a href="lieux.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white">Les lieux</a><a href="proposer.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Proposer un lieu</a>
+        <a href="index.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Accueil</a>
+        <a href="lieux.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white">Les lieux</a>
+        <a href="proposer.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Proposer un lieu</a>
       </nav>
     </div>
-    <div class="flex w-full h-3" aria-hidden="true"><span class="flex-1 bg-vert"></span><span class="flex-1 bg-jaune"></span><span class="flex-1 bg-rouge"></span><span class="flex-1 bg-bleu"></span></div>
+
+    <!-- Bande décorative horizontale répartissant les 4 couleurs à parts égales (flex-1) -->
+    <div class="flex w-full h-3" aria-hidden="true">
+      <span class="flex-1 bg-vert"></span>
+      <span class="flex-1 bg-jaune"></span>
+      <span class="flex-1 bg-rouge"></span>
+      <span class="flex-1 bg-bleu"></span>
+    </div>
   </header>
 
-<!-- Étape 2 : Titre de la page, barre de recherche et filtres de catégorie -->
+  <!-- =========================================================
+       ÉTAPE 2 : TITRE DE LA PAGE, BARRE DE RECHERCHE ET FILTRES
+       ========================================================= -->
+  <!-- Zone principale extensible (flex-1) -->
+  <main class="flex-1">
+    <section class="mx-auto max-w-6xl px-4 py-12">
+      <!-- Titre principal et indication du nombre de lieux d'exemple (6 lieux minimum requis) -->
+      <h1 class="font-display text-3xl font-extrabold">Les lieux à découvrir</h1>
+      <p class="mt-2 font-semibold text-encre/80">6 lieux dans la région de Dakar.</p>
 
-<main class="flex-1">
-  <section class="mx-auto max-w-6xl px-4 py-12">
-    <h1 class="font-display text-3xl font-extrabold">Les lieux à découvrir</h1>
-    <p class="mt-2 font-semibold text-encre/80">6 lieux dans la région de Dakar.</p>
-    <div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <div class="w-full lg:max-w-sm">
-        <label for="recherche" class="sr-only">Rechercher un lieu par son nom</label>
-        <input id="recherche" type="search" placeholder="Rechercher un lieu par son nom" class="w-full rounded-full border-2 border-encre px-5 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+      <!-- Barre d'outils en Flexbox : empilée sur mobile/tablette, alignée sur les extrémités en lg -->
+      <div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Champ de recherche par nom avec label accessible masqué visuellement (sr-only) -->
+        <div class="w-full lg:max-w-sm">
+          <label for="recherche" class="sr-only">Rechercher un lieu par son nom</label>
+          <input id="recherche" type="search" placeholder="Rechercher un lieu par son nom" class="w-full rounded-full border-2 border-encre px-5 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+        </div>
+
+        <!-- Boutons de filtrage par catégorie avec états hover et focus-visible -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" class="rounded-full border-2 border-encre bg-encre px-4 py-2 text-sm font-bold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Tous</button>
+          <button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Culture</button>
+          <button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Nature</button>
+          <button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Loisirs</button>
+          <button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Restauration</button>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
-        <button type="button" class="rounded-full border-2 border-encre bg-encre px-4 py-2 text-sm font-bold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Tous</button>
-        <button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Culture</button><button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Nature</button><button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Loisirs</button><button type="button" class="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-bold transition hover:bg-jaune focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">Restauration</button>
+
+      <!-- =========================================================
+           ÉTAPE 3 : GRILLE DES 6 CARTES DE LIEUX
+           1 colonne sur mobile, 2 colonnes sur sm, 3 colonnes sur lg
+           ========================================================= -->
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+        <!-- Lieu 1 : Île de Gorée (catégorie Culture, ombre rouge) -->
+        <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#E5262B]">
+          <img src="images/goree.jpg" alt="Photo : Île de Gorée" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-rouge text-white">Culture</span>
+            <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Île de Gorée</h3>
+            <p class="mt-1 text-sm font-bold text-bleu">Gorée, à 20 min en chaloupe</p>
+            <p class="mt-2 text-sm leading-relaxed text-encre/80">Une île-mémoire aux ruelles colorées, classée au patrimoine mondial de l’UNESCO.</p>
+            <!-- Lien vers la fiche détaillée correspondante -->
+            <a href="lieu-goree.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
+          </div>
+        </article>
+
+        <!-- Lieu 2 : Monument de la Renaissance africaine (catégorie Culture, ombre rouge) -->
+        <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#E5262B]">
+          <img src="images/renaissance.jpg" alt="Photo : Monument de la Renaissance africaine" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-rouge text-white">Culture</span>
+            <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Monument de la Renaissance africaine</h3>
+            <p class="mt-1 text-sm font-bold text-bleu">Ouakam</p>
+            <p class="mt-2 text-sm leading-relaxed text-encre/80">Une statue géante perchée sur la colline, au bout d’un escalier haut en couleurs.</p>
+            <!-- Lien vers la fiche détaillée correspondante -->
+            <a href="lieu-renaissance.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
+          </div>
+        </article>
+
+        <!-- Lieu 3 : Lac Rose / Lac Retba (catégorie Nature, ombre verte) -->
+        <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#0A8F3C]">
+          <img src="images/lac-rose.jpg" alt="Photo : Lac Rose (Lac Retba)" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-vert text-white">Nature</span>
+            <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Lac Rose (Lac Retba)</h3>
+            <p class="mt-1 text-sm font-bold text-bleu">Niaga, environ 35 km de Dakar</p>
+            <p class="mt-2 text-sm leading-relaxed text-encre/80">Un lac salé aux reflets rosés, bordé de dunes et de montagnes de sel.</p>
+            <!-- Lien vers la fiche détaillée correspondante -->
+            <a href="lieu-lac-rose.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
+          </div>
+        </article>
+
+        <!-- Lieu 4 : Plage de Ngor (catégorie Loisirs, ombre bleue) -->
+        <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#1F4FD8]">
+          <img src="images/ngor.jpg" alt="Photo : Plage de Ngor" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-bleu text-white">Loisirs</span>
+            <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Plage de Ngor</h3>
+            <p class="mt-1 text-sm font-bold text-bleu">Ngor</p>
+            <p class="mt-2 text-sm leading-relaxed text-encre/80">Une baie abritée pour nager, surfer ou filer en pirogue vers l’île de Ngor.</p>
+            <!-- Lien vers la fiche détaillée correspondante -->
+            <a href="lieu-ngor.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
+          </div>
+        </article>
+
+        <!-- Lieu 5 : Chez Loutcha (catégorie Restauration, ombre jaune et cadrage object-[50%_72%]) -->
+        <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#FFD21F]">
+          <img src="images/loutcha.jpg" alt="Photo : Chez Loutcha" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-[50%_72%]">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-jaune text-encre">Restauration</span>
+            <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Chez Loutcha</h3>
+            <p class="mt-1 text-sm font-bold text-bleu">Plateau, Dakar</p>
+            <p class="mt-2 text-sm leading-relaxed text-encre/80">Une table réputée pour sa cuisine sénégalaise et capverdienne généreuse.</p>
+            <!-- Lien vers la fiche détaillée correspondante -->
+            <a href="lieu-loutcha.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
+          </div>
+        </article>
+
+        <!-- Lieu 6 : Musée des Civilisations noires (catégorie Culture, ombre rouge) -->
+        <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#E5262B]">
+          <img src="images/mcn.jpg" alt="Photo : Musée des Civilisations noires" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-rouge text-white">Culture</span>
+            <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Musée des Civilisations noires</h3>
+            <p class="mt-1 text-sm font-bold text-bleu">Plateau, Dakar</p>
+            <p class="mt-2 text-sm leading-relaxed text-encre/80">Un grand musée consacré aux cultures et aux histoires du monde noir.</p>
+            <!-- Lien vers la fiche détaillée correspondante -->
+            <a href="lieu-mcn.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
+          </div>
+        </article>
+
       </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       ÉTAPE 4 : FERMETURE DE <main> ET PIED DE PAGE (<footer>)
+       ========================================================= -->
+  <footer class="bg-encre text-white">
+    <!-- Bande décorative supérieure en Flexbox -->
+    <div class="flex w-full h-3" aria-hidden="true">
+      <span class="flex-1 bg-vert"></span>
+      <span class="flex-1 bg-jaune"></span>
+      <span class="flex-1 bg-rouge"></span>
+      <span class="flex-1 bg-bleu"></span>
     </div>
 
-  <!-- Étape 3 : Grille des 6 cartes de lieux -->
-  <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-    <article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#E5262B]">
-  <img src="images/goree.jpg" alt="Photo : Île de Gorée" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
-  <div class="flex flex-1 flex-col p-5">
-    <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-rouge text-white">Culture</span>
-    <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Île de Gorée</h3>
-    <p class="mt-1 text-sm font-bold text-bleu">Gorée, à 20 min en chaloupe</p>
-    <p class="mt-2 text-sm leading-relaxed text-encre/80">Une île-mémoire aux ruelles colorées, classée au patrimoine mondial de l’UNESCO.</p>
-    <a href="lieu-goree.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
-  </div>
-</article><article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#E5262B]">
-  <img src="images/renaissance.jpg" alt="Photo : Monument de la Renaissance africaine" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
-  <div class="flex flex-1 flex-col p-5">
-    <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-rouge text-white">Culture</span>
-    <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Monument de la Renaissance africaine</h3>
-    <p class="mt-1 text-sm font-bold text-bleu">Ouakam</p>
-    <p class="mt-2 text-sm leading-relaxed text-encre/80">Une statue géante perchée sur la colline, au bout d’un escalier haut en couleurs.</p>
-    <a href="lieu-renaissance.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
-  </div>
-</article><article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#0A8F3C]">
-  <img src="images/lac-rose.jpg" alt="Photo : Lac Rose (Lac Retba)" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
-  <div class="flex flex-1 flex-col p-5">
-    <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-vert text-white">Nature</span>
-    <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Lac Rose (Lac Retba)</h3>
-    <p class="mt-1 text-sm font-bold text-bleu">Niaga, environ 35 km de Dakar</p>
-    <p class="mt-2 text-sm leading-relaxed text-encre/80">Un lac salé aux reflets rosés, bordé de dunes et de montagnes de sel.</p>
-    <a href="lieu-lac-rose.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
-  </div>
-</article><article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#1F4FD8]">
-  <img src="images/ngor.jpg" alt="Photo : Plage de Ngor" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
-  <div class="flex flex-1 flex-col p-5">
-    <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-bleu text-white">Loisirs</span>
-    <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Plage de Ngor</h3>
-    <p class="mt-1 text-sm font-bold text-bleu">Ngor</p>
-    <p class="mt-2 text-sm leading-relaxed text-encre/80">Une baie abritée pour nager, surfer ou filer en pirogue vers l’île de Ngor.</p>
-    <a href="lieu-ngor.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
-  </div>
-</article><article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#FFD21F]">
-  <img src="images/loutcha.jpg" alt="Photo : Chez Loutcha" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-[50%_72%]">
-  <div class="flex flex-1 flex-col p-5">
-    <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-jaune text-encre">Restauration</span>
-    <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Chez Loutcha</h3>
-    <p class="mt-1 text-sm font-bold text-bleu">Plateau, Dakar</p>
-    <p class="mt-2 text-sm leading-relaxed text-encre/80">Une table réputée pour sa cuisine sénégalaise et capverdienne généreuse.</p>
-    <a href="lieu-loutcha.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
-  </div>
-</article><article class="flex flex-col overflow-hidden rounded-2xl border-2 border-encre bg-white transition hover:-translate-y-1 shadow-[7px_7px_0_0_#E5262B]">
-  <img src="images/mcn.jpg" alt="Photo : Musée des Civilisations noires" class="aspect-[16/10] w-full border-b-2 border-encre object-cover object-center">
-  <div class="flex flex-1 flex-col p-5">
-    <span class="w-fit rounded-full border-2 border-encre px-3 py-0.5 text-xs font-bold bg-rouge text-white">Culture</span>
-    <h3 class="mt-3 font-display text-base font-extrabold leading-snug">Musée des Civilisations noires</h3>
-    <p class="mt-1 text-sm font-bold text-bleu">Plateau, Dakar</p>
-    <p class="mt-2 text-sm leading-relaxed text-encre/80">Un grand musée consacré aux cultures et aux histoires du monde noir.</p>
-    <a href="lieu-mcn.html" class="inline-flex items-center justify-center rounded-full border-2 border-encre px-6 py-3 font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white hover:bg-rouge mt-5 self-start !px-5 !py-2 text-sm">Voir la fiche</a>
-  </div>
-</article>
-  </div>
-</section>
-</main>
-
-
- <!-- Étape 4 : Fermeture de <main> et pied de page (<footer>) -->
-
-<footer class="bg-encre text-white">
-  <div class="flex w-full h-3" aria-hidden="true"><span class="flex-1 bg-vert"></span><span class="flex-1 bg-jaune"></span><span class="flex-1 bg-rouge"></span><span class="flex-1 bg-bleu"></span></div>
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm sm:flex-row">
-    <p class="font-display font-extrabold">Dakar Découverte</p>
-    <p class="text-white/70">TP Tailwind CSS · Interface statique</p>
-  </div>
-</footer>
+    <!-- Mentions du pied de page en disposition responsive -->
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm sm:flex-row">
+      <p class="font-display font-extrabold">Dakar Découverte</p>
+      <p class="text-white/70">TP Tailwind CSS · Interface statique</p>
+    </div>
+  </footer>
 </body>
 </html>
