@@ -73,3 +73,48 @@
 
       <!-- Formulaire statique (onsubmit="return false") encadré avec bordure épaisse et ombre verte -->
       <form onsubmit="return false" class="mt-8 space-y-5 rounded-2xl border-2 border-encre bg-white p-6 shadow-[8px_8px_0_0_#0A8F3C]">
+
+  <!-- =========================================================
+             BLOC 4 : AJOUT DES CHAMPS DE SAISIE DU FORMULAIRE
+             ========================================================= -->
+        <!-- Champ obligatoire : nom du lieu -->
+        <div>
+          <label for="nom" class="block font-bold">Nom du lieu *</label>
+          <input id="nom" type="text" required class="mt-1 w-full rounded-xl border-2 border-encre bg-white px-4 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+        </div>
+
+        <!-- Ligne en grille responsive : 1 colonne sur mobile, 2 colonnes (Catégorie et Adresse/zone) à partir de sm -->
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="categorie" class="block font-bold">Catégorie *</label>
+            <select id="categorie" required class="mt-1 w-full rounded-xl border-2 border-encre bg-white px-4 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+              <option value="">Choisir…</option>
+              <option>Culture</option>
+              <option>Nature</option>
+              <option>Loisirs</option>
+              <option>Restauration</option>
+            </select>
+          </div>
+          <div>
+            <label for="zone" class="block font-bold">Adresse ou zone *</label>
+            <input id="zone" type="text" required class="mt-1 w-full rounded-xl border-2 border-encre bg-white px-4 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+          </div>
+        </div>
+
+        <!-- Champ obligatoire : description détaillée du lieu -->
+        <div>
+          <label for="description" class="block font-bold">Description *</label>
+          <textarea id="description" rows="5" required class="mt-1 w-full rounded-xl border-2 border-encre bg-white px-4 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune"></textarea>
+        </div>
+
+        <!-- Champ facultatif : URL de l'image -->
+        <div>
+          <label for="image" class="block font-bold">Adresse de l’image <span class="font-normal text-encre/60">(facultatif)</span></label>
+          <input id="image" type="url" placeholder="https://" class="mt-1 w-full rounded-xl border-2 border-encre bg-white px-4 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+        </div>
+
+        <!-- Champ obligatoire : horaires ou indication d'accès -->
+        <div>
+          <label for="horaires" class="block font-bold">Horaires ou indication *</label>
+          <input id="horaires" type="text" required placeholder="Ex. : tous les jours de 9h à 18h" class="mt-1 w-full rounded-xl border-2 border-encre bg-white px-4 py-3 font-semibold focus:outline-none focus:ring-4 focus:ring-jaune">
+        </div>
