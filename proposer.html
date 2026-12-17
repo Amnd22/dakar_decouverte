@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!-- =========================================================
+     BLOC 1 : AJOUT DE L'EN-TÊTE TECHNIQUE ET DU THÈME TAILWIND
+     ========================================================= -->
+<head>
+  <!-- Encodage UTF-8 et adaptation responsive aux écrans -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposer un lieu · Dakar Découverte</title>
+
+  <!-- Polices Google Fonts : Unbounded pour les titres, Figtree pour le texte courant -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chargement de Tailwind CSS via CDN et configuration des polices et couleurs -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Unbounded', 'sans-serif'], sans: ['Figtree', 'sans-serif'] },
+          colors: { vert: '#0A8F3C', jaune: '#FFD21F', rouge: '#E5262B', bleu: '#1F4FD8', encre: '#161616' }
+        }
+      }
+    }
+  </script>
+</head>
