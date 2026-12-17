@@ -27,3 +27,40 @@
     }
   </script>
 </head>
+
+<!-- =========================================================
+       BLOC 2 : AJOUT DE L'EN-TÊTE ET DE LA NAVIGATION ACTIVE
+       ========================================================= -->
+       <header class="bg-white">
+        <!-- Barre supérieure en Flexbox : empilée sur mobile, alignée horizontalement à partir de sm -->
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <!-- Logo cliquable vers l'accueil avec anneau visible au focus clavier -->
+          <a href="index.html" class="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-jaune text-vert border-2 border-encre">
+              <svg viewBox="0 0 100 100" class="h-6 w-6" aria-hidden="true">
+                <polygon fill="currentColor" points="50,4 61,38 96,38 67,59 78,94 50,72 22,94 33,59 4,38 39,38" />
+              </svg>
+            </span>
+            <span class="font-display text-lg font-extrabold">Dakar Découverte</span>
+          </a>
+    
+          <!-- Navigation principale : « Proposer un lieu » est mis en avant comme page active (bg-encre text-white) -->
+          <nav class="flex flex-wrap gap-2" aria-label="Navigation principale">
+            <a href="index.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Accueil</a>
+            <a href="lieux.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-white text-encre hover:bg-jaune">Les lieux</a>
+            <a href="proposer.html" class="rounded-full border-2 border-encre px-4 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-bleu/50 bg-encre text-white">Proposer un lieu</a>
+          </nav>
+        </div>
+    
+        <!-- Bande décorative horizontale aux 4 couleurs réparties à parts égales (flex-1) -->
+        <div class="flex w-full h-3" aria-hidden="true">
+          <span class="flex-1 bg-vert"></span>
+          <span class="flex-1 bg-jaune"></span>
+          <span class="flex-1 bg-rouge"></span>
+          <span class="flex-1 bg-bleu"></span>
+        </div>
+      </header>
+    
+      <!-- Zone principale extensible (flex-1) -->
+      <main class="flex-1">
+        <section class="mx-auto max-w-2xl px-4 py-12">
