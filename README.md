@@ -65,3 +65,12 @@ Chaque lieu dispose de sa propre fiche détaillée accessible depuis la liste de
 
 ### Musée des Civilisations noires (`lieu-mcn.html`)
 ![Capture d'écran - Fiche Musée des Civilisations noires](screenshots/lieu-mcn.jpg)
+
+---
+
+## Formulaire de proposition d'un lieu (`proposer.html`)
+
+La page de proposition permet aux utilisateurs de suggérer un nouveau lieu via un formulaire statique responsive regroupant le nom du lieu, la catégorie, l'adresse ou la zone, une description, l'adresse facultative de l'image, les horaires ou indications d'accès, ainsi que les boutons d'action (*Envoyer ma proposition* et *Annuler*).
+
+### Aperçu du formulaire
+![Capture d'écran - Formulaire de proposition d'un lieu](screenshots/proposer.jpg)
